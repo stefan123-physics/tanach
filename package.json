@@ -30,14 +30,14 @@
     "jewish"
   ],
   "dependencies": {
-    "@hebcal/core": "^6.16.1",
-    "@hebcal/leyning": "^10.1.0",
+    "@hebcal/core": "^6.17.1",
+    "@hebcal/leyning": "^10.1.1",
     "express": "^5.3.0",
     "fs-extra": "^11.4.1",
     "lunr": "^2.3.9",
     "nodemon": "^3.1.14"
   },
   "devDependencies": {
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }

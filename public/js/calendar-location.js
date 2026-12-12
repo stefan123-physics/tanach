@@ -231,12 +231,49 @@ export function getDisplayLocale() {
     return 'en-US';
 }
 
-export function formatCalendarTime(date) {
+/** The IANA zone ('America/New_York') if the runtime knows it, otherwise undefined. */
+function validTimeZone(timeZone) {
+    if (!timeZone) return undefined;
+    try {
+        new Intl.DateTimeFormat('en-US', { timeZone });
+        return timeZone;
+    } catch {
+        return undefined;
+    }
+}
+
+/**
+ * Time zone of the selected location, as HebCal gives it (e.g. 'America/New_York').
+ * Undefined if it has none, so times fall back to the browser's zone.
+ */
+export function getLocationTimeZone() {
+    try {
+        return validTimeZone(getHebcalLocation()?.getTzid?.());
+    } catch {
+        return undefined;
+    }
+}
+
+/** Clock time in the given zone (the selected location's by default). */
+export function formatCalendarTime(date, timeZone = getLocationTimeZone(), locale = getDisplayLocale()) {
     if (!date) return 'N/A';
-    return date.toLocaleTimeString(getDisplayLocale(), {
-        hour: '2-digit',
-        minute: '2-digit',
-    });
+    const options = { hour: '2-digit', minute: '2-digit' };
+    const zone = validTimeZone(timeZone);
+    if (zone) options.timeZone = zone;
+    return date.toLocaleTimeString(locale, options);
+}
+
+/**
+ * Short name of the zone on that date ('EST', 'CET', 'GMT+2'), followed by
+ * its IANA id: 'EST (America/New_York)'. Empty if there is no zone.
+ */
+export function formatTimeZoneLabel(date, timeZone = getLocationTimeZone(), locale = getDisplayLocale()) {
+    const zone = validTimeZone(timeZone);
+    if (!zone) return '';
+    const parts = new Intl.DateTimeFormat(locale, { timeZone: zone, timeZoneName: 'short' })
+        .formatToParts(date || new Date());
+    const short = parts.find((part) => part.type === 'timeZoneName')?.value;
+    return short ? `${short} (${zone})` : zone;
 }
 
 export function formatCalendarDate(date) {
@@ -266,6 +303,7 @@ export function getCalendarLabels() {
             havdalah: 'Havdalah',
             sunrise: 'Zonsopgang',
             sunset: 'Zonsondergang',
+            timeZone: 'Tijdzone',
             nextShabbat: 'Komende Shabbat',
             shabbat: 'Shabbat',
             parashat: 'Parashat',
@@ -288,6 +326,7 @@ export function getCalendarLabels() {
         havdalah: 'Havdalah',
         sunrise: 'Sunrise',
         sunset: 'Sunset',
+        timeZone: 'Time zone',
         nextShabbat: 'Upcoming Shabbat',
         shabbat: 'Shabbat',
         parashat: 'Parashat',

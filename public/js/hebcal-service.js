@@ -6,6 +6,8 @@ import {
     getDisplayLocale,
     formatCalendarTime,
     formatCalendarDate,
+    formatTimeZoneLabel,
+    getLocationTimeZone,
     getLocationDisplayName,
     getCalendarLabels,
     setCalendarLocation,
@@ -166,6 +168,7 @@ export function getTimes(date = null) {
         // Get Shabbat candle lighting and havdalah times
         const location = getHebcalLocation();
         const isIsrael = useIsraelCalendar();
+        const timeZone = getLocationTimeZone();
 
         const events = HebrewCalendar.calendar({
             start: friday,
@@ -181,9 +184,9 @@ export function getTimes(date = null) {
         for (const ev of events) {
             const desc = ev.getDesc();
             if (desc === 'Candle lighting') {
-                candleLighting = formatCalendarTime(ev.eventTime);
+                candleLighting = formatCalendarTime(ev.eventTime, timeZone);
             } else if (desc === 'Havdalah') {
-                havdalah = formatCalendarTime(ev.eventTime);
+                havdalah = formatCalendarTime(ev.eventTime, timeZone);
             }
         }
 
@@ -194,8 +197,9 @@ export function getTimes(date = null) {
         return {
             candleLighting: candleLighting || 'N/A',
             havdalah: havdalah || 'N/A',
-            sunrise: formatCalendarTime(sunrise),
-            sunset: formatCalendarTime(sunset),
+            sunrise: formatCalendarTime(sunrise, timeZone),
+            sunset: formatCalendarTime(sunset, timeZone),
+            timeZone: formatTimeZoneLabel(sunset || targetDate, timeZone),
             location: getLocationDisplayName(),
             nextShabbat: formatCalendarDate(saturdayDate),
         };

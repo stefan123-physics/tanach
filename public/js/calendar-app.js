@@ -266,6 +266,10 @@ class JewishCalendar {
                 <span class="info-label">${this.labels.sunset}:</span>
                 <span class="info-value">${data.sunset || 'N/A'}</span>
             </div>
+            ${data.timeZone ? `<div class="info-item">
+                <span class="info-label">${this.labels.timeZone}:</span>
+                <span class="info-value">${data.timeZone}</span>
+            </div>` : ''}
             <p class="times-hint">${hintNl ? 'Tijden volgen de geselecteerde locatie (HebCal).' : 'Times are calculated for the selected location (HebCal).'}</p>
         `;
     }

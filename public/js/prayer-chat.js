@@ -6,7 +6,7 @@
  * the script cannot load or start (blocked by an ad blocker or a CSP).
  */
 (function () {
-    var embedCode = 'prayer-chat-bot-pwceZW_t-pFxcWGldQbvHjKT';
+    var embedCode = 'prayer-chat-bot--IC5cA74LtGEMdec2z7J_KPX';
     var baseUrl = 'https://prayer-chat.com';
 
     function container() {

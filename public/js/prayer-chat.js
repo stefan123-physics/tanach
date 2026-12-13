@@ -1,15 +1,13 @@
 /**
- * To turn the widget back on: set ENABLED = true and uncomment the Prayer Chat line in privacy.html.
- *
  * Prayer Chat widget (https://prayer-chat.com), loaded on every page.
  *
  * Creates the widget's container if the page has none, then loads the
  * widget script and starts it. Shows a short notice in the container if
  * the script cannot load or start (blocked by an ad blocker or a CSP).
- * While ENABLED is false it does nothing: no box, no request to prayer-chat.com.
+ * Set ENABLED = false (and comment out the Prayer Chat line in privacy.html) to turn it off.
  */
 (function () {
-    var ENABLED = false;
+    var ENABLED = true;
     if (!ENABLED) return;
 
     var embedCode = 'prayer-chat-bot--IC5cA74LtGEMdec2z7J_KPX';

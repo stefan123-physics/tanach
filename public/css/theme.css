@@ -828,7 +828,7 @@ body:where(.page-light) {
 }
 
 .social-icons {
-  /* Fill for the black brand marks (X, GitHub): white on the purple gradient
+  /* Fill for the marks (LinkedIn, X, GitHub): white on the purple gradient
      and in dark mode, near-black on light pages. */
   --social-mono: #fff;
   list-style: none;
@@ -888,8 +888,8 @@ html[data-color-mode="dark"] .social-icons {
   opacity: 1;
 }
 
-/* Brand colours */
-.social-linkedin { fill: #0a66c2; }
+/* One colour for all marks */
+.social-linkedin,
 .social-x,
 .social-github { fill: var(--social-mono); }
 

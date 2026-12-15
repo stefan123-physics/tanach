@@ -4,7 +4,13 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-import { SITE_START_YEAR, copyrightYears } from '../public/js/site-footer.js';
+import {
+    SITE_START_YEAR,
+    SOCIAL_LINKS,
+    copyrightYears,
+    iconSvg,
+    socialIconsMarkup,
+} from '../public/js/site-footer.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const PAGES = ['index', 'reader', 'calendar', 'readings', 'mishnah', 'rambam', 'talmud', 'contact', 'privacy'];
@@ -28,14 +34,42 @@ describe('copyright years', () => {
     });
 });
 
+describe('social icons', () => {
+    test('LinkedIn, X and GitHub, each with an icon', () => {
+        assert.deepEqual(SOCIAL_LINKS.map((l) => l.href), [
+            'https://www.linkedin.com/in/stefan-raimon-baudoin/',
+            'https://x.com/stefan_physics',
+            'https://github.com/stefan123-physics',
+        ]);
+        for (const { icon } of SOCIAL_LINKS) {
+            assert.match(iconSvg(icon), /^<svg viewBox="0 0 \d+ 512"/, icon);
+        }
+    });
+
+    test('every link opens safely in a new tab and has an accessible name', () => {
+        const html = socialIconsMarkup();
+        assert.equal((html.match(/<li>/g) || []).length, SOCIAL_LINKS.length);
+        assert.equal((html.match(/target="_blank" rel="noopener noreferrer"/g) || []).length, SOCIAL_LINKS.length);
+        assert.equal((html.match(/aria-hidden="true"/g) || []).length, SOCIAL_LINKS.length);
+        for (const { href, label } of SOCIAL_LINKS) {
+            assert.ok(html.includes(`href="${href}"`), href);
+            assert.ok(html.includes(`aria-label="${label}"`), label);
+        }
+    });
+
+    test('unknown icon names render nothing', () => {
+        assert.equal(iconSvg('myspace'), '');
+    });
+});
+
 describe('every page', () => {
     for (const page of PAGES) {
         const html = readFileSync(path.join(PUBLIC_DIR, `${page}.html`), 'utf8');
 
-        test(`${page}: footer with years and no social icons`, () => {
+        test(`${page}: footer with years and social icons`, () => {
             assert.equal((html.match(/data-site-footer/g) || []).length, 1);
             assert.match(html, /<span data-copyright-years>2024<\/span>/);
-            assert.doesNotMatch(html, /social-icons|data-social-icons/);
+            assert.match(html, /<ul class="social-icons" data-social-icons/);
             assert.match(html, /<script type="module" src="\/js\/site-footer\.js"><\/script>/);
             assert.doesNotMatch(html, /copyrightYear|&copy; 2024 Tanach/);
         });

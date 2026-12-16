@@ -4,13 +4,13 @@
  * Creates the widget's container if the page has none, then loads the
  * widget script and starts it. Shows a short notice in the container if
  * the script cannot load or start (blocked by an ad blocker or a CSP).
- * Currently OFF. To turn it back on: set ENABLED = true and uncomment the Prayer Chat line in privacy.html.
+ * To turn it off: set ENABLED = false and comment out the Prayer Chat line in privacy.html.
  */
 (function () {
-    var ENABLED = false;
+    var ENABLED = true;
     if (!ENABLED) return;
 
-    var embedCode = 'prayer-chat-bot--IC5cA74LtGEMdec2z7J_KPX';
+    var embedCode = 'prayer-chat-bot-J0BJY3DEKYLqRTBqdl7xKyH7';
     var baseUrl = 'https://prayer-chat.com';
 
     function container() {

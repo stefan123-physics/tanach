@@ -10,7 +10,7 @@
     var ENABLED = true;
     if (!ENABLED) return;
 
-    var embedCode = 'prayer-chat-bot-J0BJY3DEKYLqRTBqdl7xKyH7';
+    var embedCode = 'prayer-chat-bot-4pWx-5WMlCCJ_M4Oq6mVKaDa';
     var baseUrl = 'https://prayer-chat.com';
 
     function container() {

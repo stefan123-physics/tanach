@@ -7,7 +7,7 @@
  * To turn it off: set ENABLED = false and comment out the Prayer Chat line in privacy.html.
  */
 (function () {
-    var ENABLED = true;
+    var ENABLED = false;
     if (!ENABLED) return;
 
     var embedCode = 'prayer-chat-bot-4pWx-5WMlCCJ_M4Oq6mVKaDa';

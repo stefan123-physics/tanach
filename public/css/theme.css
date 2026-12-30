@@ -818,6 +818,14 @@ body:where(.page-light) {
   opacity: 0.8;
 }
 
+/* The author's name takes the colour of the copyright line around it. */
+.footer .footer-author {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Footers on light pages (reader, Mishnah, Rambam, Talmud) */
 .footer--light {
   text-align: center;
@@ -827,8 +835,15 @@ body:where(.page-light) {
   padding: 10px 20px 30px;
 }
 
+/* Phones: keep the icons clear of the floating Listen button (js/read-aloud.js). */
+@media (max-width: 600px) {
+  .footer[data-site-footer] {
+    padding-bottom: 110px;
+  }
+}
+
 .social-icons {
-  /* Fill for the marks (LinkedIn, X, GitHub): white on the purple gradient
+  /* Fill for the marks (website, LinkedIn, X, GitHub): white on the purple gradient
      and in dark mode, near-black on light pages. */
   --social-mono: #fff;
   list-style: none;
@@ -889,6 +904,7 @@ html[data-color-mode="dark"] .social-icons {
 }
 
 /* One colour for all marks */
+.social-website,
 .social-linkedin,
 .social-x,
 .social-github { fill: var(--social-mono); }

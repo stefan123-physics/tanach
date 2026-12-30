@@ -35,8 +35,9 @@ describe('copyright years', () => {
 });
 
 describe('social icons', () => {
-    test('LinkedIn, X and GitHub, each with an icon', () => {
+    test('website, LinkedIn, X and GitHub, each with an icon', () => {
         assert.deepEqual(SOCIAL_LINKS.map((l) => l.href), [
+            'https://stefan.gift',
             'https://www.linkedin.com/in/stefan-raimon-baudoin/',
             'https://x.com/stefan_physics',
             'https://github.com/stefan123-physics',
@@ -71,6 +72,7 @@ describe('every page', () => {
             assert.match(html, /<span data-copyright-years>2024<\/span>/);
             assert.match(html, /<ul class="social-icons" data-social-icons/);
             assert.match(html, /<script type="module" src="\/js\/site-footer\.js"><\/script>/);
+            assert.match(html, /<a class="footer-author" href="https:\/\/stefan\.gift" target="_blank" rel="noopener noreferrer">Stefan<\/a>/);
             assert.doesNotMatch(html, /copyrightYear|&copy; 2024 Tanach/);
         });
 
